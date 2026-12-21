@@ -3,8 +3,8 @@
 읽고 싶은 책 / 읽는 중인 책 / 완독한 책을 기록하고 별점과 감상을 남기는 React SPA입니다.
 "사용자 이벤트 → 상태 변화 → 렌더링 변화" 흐름과 컴포넌트 설계, 비동기 데이터 처리를 학습하기 위한 미션 결과물입니다.
 
-- 배포 URL: (배포 후 입력)
-- GitHub: (레포 생성 후 입력)
+- 배포 URL: https://react-web-ecru.vercel.app
+- GitHub: https://github.com/chalee-victory/react_web
 
 ## 기술 스택
 
