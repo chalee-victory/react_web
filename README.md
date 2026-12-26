@@ -30,6 +30,30 @@ Vercel 대시보드에 환경변수(`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY
 ### 4. 삭제 후 목록 화면
 ![배포 사이트 삭제 결과](docs/screenshots/04_delete.png)
 
+## 재사용 컴포넌트 목록 (prop 을 받는 컴포넌트 16개)
+
+모두 `src/components/` 에 있으며, 받은 prop 에 따라 표시나 동작이 달라집니다. 페이지 컴포넌트(`src/pages/`)와 분리되어 있고, Supabase 를 직접 호출하지 않습니다.
+(이 밖에 prop 이 없는 레이아웃 컴포넌트 `Layout`, `Header` 2개가 더 있어 `components/` 의 파일은 모두 18개입니다.)
+
+| # | 컴포넌트 | 파일 | 받는 prop | prop 에 따라 달라지는 점 | 쓰이는 곳 |
+|---|---|---|---|---|---|
+| 1 | `Button` | `src/components/Button.jsx` | `variant`, `loading`, `loadingText`, `disabled`, `type`, `onClick` | primary/secondary/danger 색상, 제출 중 스피너 + 비활성화 | `BookForm`, `ErrorState`, `BookDetailPage` |
+| 2 | `FormField` | `src/components/FormField.jsx` | `label`, `htmlFor`, `required`, `error`, `hint`, `children` | 라벨, 필수 표시(*), 에러 메시지 표시 | `Input`, `Textarea`, `Select`, `BookForm` |
+| 3 | `Input` | `src/components/Input.jsx` | `label`, `name`, `value`, `onChange`, `error`, `required`, `type` | controlled input, 에러 시 빨간 테두리 | `BookForm` |
+| 4 | `Textarea` | `src/components/Textarea.jsx` | `label`, `name`, `value`, `onChange`, `error`, `maxLength`, `rows` | 글자 수 카운터, 초과 시 경고 색 | `BookForm` |
+| 5 | `Select` | `src/components/Select.jsx` | `label`, `name`, `value`, `onChange`, `options` | options 배열로 선택지 생성 | `BookForm` |
+| 6 | `StarRating` | `src/components/StarRating.jsx` | `value`, `onChange`, `size` | `onChange` 가 있으면 클릭 입력용, 없으면 읽기 전용 | `BookForm`, `BookCard`, `BookDetailPage`, `StatsPage` |
+| 7 | `StatusBadge` | `src/components/StatusBadge.jsx` | `status` | 읽고 싶음/읽는 중/완독 문구와 색 | `BookCard`, `BookDetailPage` |
+| 8 | `BookCard` | `src/components/BookCard.jsx` | `book` | 책 정보 카드 (`React.memo` 적용) | `BookList`, `BookForm`(미리보기) |
+| 9 | `BookList` | `src/components/BookList.jsx` | `books` | 책 배열을 카드 그리드로 렌더링 | `BookListPage` |
+| 10 | `BookForm` | `src/components/BookForm.jsx` | `initialValues`, `onSubmit`, `onCancel`, `submitLabel` | 빈 값이면 등록, 기존 값이면 수정 폼 | `BookNewPage`, `BookEditPage` |
+| 11 | `StatusFilter` | `src/components/StatusFilter.jsx` | `value`, `onChange`, `counts` | 선택된 탭 강조, 탭별 개수 표시 | `BookListPage` |
+| 12 | `SearchBox` | `src/components/SearchBox.jsx` | `value`, `onChange`, `placeholder` | 검색어 controlled input | `BookListPage` |
+| 13 | `Loading` | `src/components/Loading.jsx` | `message` | 화면별 로딩 문구 | `BookListPage`, `BookDetailPage`, `BookEditPage`, `StatsPage` |
+| 14 | `ErrorState` | `src/components/ErrorState.jsx` | `message`, `detail`, `onRetry` | 에러 문구, "다시 시도" 버튼 표시 여부 | `BookListPage`, `BookDetailPage`, `BookEditPage`, `StatsPage` |
+| 15 | `EmptyState` | `src/components/EmptyState.jsx` | `message`, `icon`, `action` | 빈 상태 문구, 아이콘, 이동 버튼 | `BookListPage`, `BookDetailPage`, `BookEditPage`, `StatsPage`, `NotFoundPage` |
+| 16 | `Toast` | `src/components/Toast.jsx` | `message`, `type`, `onClose` | 성공/실패 색상, 닫기 | `ToastContext` (저장·삭제 알림) |
+
 ## 기술 스택
 
 | 영역 | 사용 기술 | 버전 |

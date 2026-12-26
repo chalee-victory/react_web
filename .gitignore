@@ -27,3 +27,12 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# 개인 문서/비밀번호 메모 등 - 커밋 금지
+*.hwp
+*.hwpx
+
+# 저장소에 올리지 않는 로컬 학습 자료
+docs/react_web_src.tar.gz
+docs/compare/
+docs/screenshots/스크린샷*
