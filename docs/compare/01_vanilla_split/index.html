@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>① 일반 HTML + JavaScript (파일 분리)</title>
+  <link rel="stylesheet" href="../common.css" />
+  <!-- defer: HTML 을 끝까지 읽은 뒤 app.js 를 실행 → head 에 둬도 요소를 찾을 수 있음 -->
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <h1>📚 독서 목록 (일반 HTML/JS)</h1>
+
+  <form id="form">
+    <input id="title" placeholder="책 제목" />
+    <button class="primary">추가</button>
+  </form>
+  <p id="error" class="error"></p>
+
+  <div class="tabs">
+    <button data-filter="all" class="active">전체</button>
+    <button data-filter="reading">읽는 중</button>
+    <button data-filter="done">완독</button>
+  </div>
+
+  <p class="count" id="count"></p>
+  <ul id="list"></ul>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>② React</title>
+  <link rel="stylesheet" href="common.css" />
+  <!-- 학습용: 빌드 없이 브라우저에서 React 를 바로 실행 (인터넷 연결 필요)
+       실제 프로젝트(react_web)는 Vite 로 빌드합니다. -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    // ── 재사용 컴포넌트: 책 한 줄 ─────────────
+    // props 로 데이터와 "할 일(콜백)"을 받기만 합니다.
+    function BookItem({ book, onToggle, onDelete }) {
+      return (
+        <li className={book.done ? 'done' : ''}>
+          <span>{book.title}</span>
+          <button onClick={() => onToggle(book.id)}>
+            {book.done ? '다시 읽기' : '완독!'}
+          </button>
+          <button onClick={() => onDelete(book.id)}>삭제</button>
+        </li>
+      );
+    }
+
+    // ── 앱 ──────────────────────────────────
+    function App() {
+      // 데이터(state)만 선언합니다. 화면은 이 값들로 "계산"됩니다.
+      const [books, setBooks] = useState([
+        { id: 1, title: '클린 코드', done: true },
+        { id: 2, title: '모던 자바스크립트 Deep Dive', done: false },
+      ]);
+      const [filter, setFilter] = useState('all');
+      const [title, setTitle] = useState(''); // controlled input
+      const [error, setError] = useState('');
+
+      // state 로부터 계산되는 값들 (따로 갱신할 필요 없음)
+      const visible = books.filter((b) =>
+        filter === 'all' ? true : filter === 'done' ? b.done : !b.done,
+      );
+      const doneCount = books.filter((b) => b.done).length;
+
+      // 이벤트 → state 변경만 하면 끝. render() 호출이 없습니다.
+      function handleSubmit(e) {
+        e.preventDefault();
+        if (!title.trim()) return setError('제목을 입력하세요.');
+        setError('');
+        setBooks([...books, { id: Date.now(), title: title.trim(), done: false }]);
+        setTitle('');
+      }
+      const toggle = (id) =>
+        setBooks(books.map((b) => (b.id === id ? { ...b, done: !b.done } : b)));
+      const remove = (id) => setBooks(books.filter((b) => b.id !== id));
+
+      const tabs = [['all', '전체'], ['reading', '읽는 중'], ['done', '완독']];
+
+      // "state 가 이러면 화면은 이렇다" 를 선언
+      return (
+        <>
+          <h1>📚 독서 목록 (React)</h1>
+
+          <form onSubmit={handleSubmit}>
+            <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="책 제목" />
+            <button className="primary">추가</button>
+          </form>
+          {error && <p className="error">{error}</p>}
+
+          <div className="tabs">
+            {tabs.map(([value, label]) => (
+              <button key={value} className={filter === value ? 'active' : ''} onClick={() => setFilter(value)}>
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <p className="count">전체 {books.length}권 · 완독 {doneCount}권</p>
+
+          <ul>
+            {visible.length === 0 && <li className="empty">표시할 데이터가 없습니다.</li>}
+            {visible.map((book) => (
+              <BookItem key={book.id} book={book} onToggle={toggle} onDelete={remove} />
+            ))}
+          </ul>
+        </>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>

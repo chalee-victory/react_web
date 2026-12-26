@@ -6,6 +6,30 @@
 - 배포 URL: https://react-web-ecru.vercel.app
 - GitHub: https://github.com/chalee-victory/react_web
 
+## 배포 환경 CRUD 동작 확인
+
+배포 URL(https://react-web-ecru.vercel.app)에서 목록 조회, 등록, 수정, 삭제가 Supabase 원격 데이터 기준으로 동작하는 것을 직접 확인한 화면입니다.
+Vercel 대시보드에 환경변수(`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`)를 등록한 뒤 재배포한 상태에서 촬영했습니다.
+
+| 단계 | 확인 내용 | 화면 |
+|---|---|---|
+| 1. 목록 조회 (Read) | `/books` 에서 Supabase 의 책 목록이 카드로 표시됨 | [01_list.png](docs/screenshots/01_list.png) |
+| 2. 등록 (Create) | `/books/new` 에서 저장 → 새 책의 상세 페이지로 이동, "저장했습니다" 알림 표시 | [02_create.png](docs/screenshots/02_create.png) |
+| 3. 수정 (Update) | `/books/:id/edit` 에서 수정 완료 → 바뀐 내용이 상세 페이지에 반영 | [03_update.png](docs/screenshots/03_update.png) |
+| 4. 삭제 (Delete) | 상세에서 삭제 확인 → `/books` 로 이동, 목록에서 사라지고 삭제 알림 표시 | [04_delete.png](docs/screenshots/04_delete.png) |
+
+### 1. 목록 조회
+![배포 사이트 목록 화면](docs/screenshots/01_list.png)
+
+### 2. 등록 직후 상세 화면과 알림
+![배포 사이트 등록 결과](docs/screenshots/02_create.png)
+
+### 3. 수정 후 상세 화면
+![배포 사이트 수정 결과](docs/screenshots/03_update.png)
+
+### 4. 삭제 후 목록 화면
+![배포 사이트 삭제 결과](docs/screenshots/04_delete.png)
+
 ## 기술 스택
 
 | 영역 | 사용 기술 | 버전 |
